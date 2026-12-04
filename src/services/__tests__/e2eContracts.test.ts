@@ -18,3 +18,16 @@ describe('Phase 10 E2E critical-path spec & route parity (PR 097)', () => {
     assert.ok(serverSrc.includes("app.get('/api/capabilities'"));
   });
 });
+
+describe('Phase 10 CI matrix contract (PR 099)', () => {
+  it('defines GitHub Actions CI matrix covering Node and Python test suites', () => {
+    const ciPath = path.join(process.cwd(), '.github/workflows/ci.yml');
+    const ciSrc = fs.readFileSync(ciPath, 'utf8');
+    assert.ok(ciSrc.includes('node-matrix:'));
+    assert.ok(ciSrc.includes('python-matrix:'));
+    assert.ok(ciSrc.includes('npm run lint'));
+    assert.ok(ciSrc.includes('npm test'));
+    assert.ok(ciSrc.includes('npm run build'));
+    assert.ok(ciSrc.includes('pytest -v python_backend/tests/'));
+  });
+});
